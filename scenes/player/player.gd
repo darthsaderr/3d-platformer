@@ -64,6 +64,8 @@ func _input(event: InputEvent) -> void:
 		mouse_motion = -event.relative * 0.001
 	if event.is_action("ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	if event.is_action("enter"):
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
 func handle_camera_rotation() -> void:

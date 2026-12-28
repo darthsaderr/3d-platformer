@@ -1,3 +1,11 @@
 [gd_scene format=3 uid="uid://b6epl44kppu7f"]
 
+[ext_resource type="PackedScene" uid="uid://b54nodgbx3sgj" path="res://scenes/levels/sandbox_level.tscn" id="1_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://b0qp448yk4t4e" path="res://scenes/player/player.tscn" id="2_lnu2h"]
+
 [node name="Game" type="Node3D" unique_id=864361403]
+
+[node name="SandboxLevel" parent="." unique_id=460259565 instance=ExtResource("1_yqjtg")]
+
+[node name="Player" parent="." unique_id=520638939 instance=ExtResource("2_lnu2h")]
+transform = Transform3D(0.99999756, 0.0018892336, -0.0011747238, -0.0018880313, 0.9999977, 0.0010328649, 0.0011766552, -0.0010306642, 0.9999988, 0, 0, 0)

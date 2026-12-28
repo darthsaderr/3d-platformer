@@ -34,3 +34,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.697754, 0.29925537, -1.791
 material_override = ExtResource("1_gjo1q")
 use_collision = true
 size = Vector3(4.395508, 0.59851074, 3.4171143)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Platforms" unique_id=1379693996]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.488327, 0.5, 2.788208)
+material_override = ExtResource("1_gjo1q")
+use_collision = true
+size = Vector3(3.0058289, 1, 2.576416)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Platforms" unique_id=2060253037]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5227118, 0.86723995, 7.3655424)
+material_override = ExtResource("1_gjo1q")
+use_collision = true
+size = Vector3(3.0058289, 1.6728516, 2.576416)

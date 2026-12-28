@@ -10,12 +10,14 @@ var fall_multiplier := 2.5
 var mouse_motion := Vector2.ZERO
 var coins := 0
 var state_machine
+var walk_blend = "parameters/Walkspace/blend_position"
+var anim_speed = 6.0
+var jumping := false
 
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	state_machine = animation_tree.get("parameters/playback")
-	state_machine.set("parameters/Walkspace/blend_position", -1.0)
 	state_machine.travel("Player_Spawn_Ground")
 
 
@@ -27,22 +29,30 @@ func _physics_process(delta: float) -> void:
 		if velocity.y >= 0:
 			velocity += get_gravity() * delta
 		else:
+			jumping = true
 			velocity += get_gravity() * delta * fall_multiplier
+
+	# only land if jumping and not when spawning
+	if is_on_floor() and jumping and state_machine.get_current_node() == "Player_Jump_Idle":
+		state_machine.travel("Player_Jump_Land")
+		jumping = false
 
 	# Handle jump.
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
+		state_machine.travel("Player_Jump_Start")
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var input_dir := Input.get_vector("right", "left", "back", "forward")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+
 	if direction:
-		state_machine.set("parameters/Walkspace/blend_position", 1.0)  # run
+		animation_tree[walk_blend] = move_toward(animation_tree[walk_blend], 1.0, delta * anim_speed)  # run
 		velocity.x = direction.x * SPEED
 		velocity.z = direction.z * SPEED
 	else:
-		state_machine.set("parameters/Walkspace/blend_position", -1.0)  # idle
+		animation_tree[walk_blend] = move_toward(animation_tree[walk_blend], -1.0, delta * anim_speed)  # idle
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 

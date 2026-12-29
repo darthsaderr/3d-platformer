@@ -61,4 +61,5 @@ autoplay = &"spin"
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1331839243]
 stream = ExtResource("3_iy5lr")
 
+[connection signal="body_entered" from="." to="." method="_on_area_3d_body_entered"]
 [connection signal="finished" from="AudioStreamPlayer" to="." method="_on_audio_stream_player_finished"]

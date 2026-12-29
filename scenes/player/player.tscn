@@ -5,14 +5,33 @@
 [ext_resource type="Animation" uid="uid://cfn7huy2oxyqx" path="res://assets/character/animations/Idle_A.res" id="2_lvxji"]
 [ext_resource type="Animation" uid="uid://w164tytnh5xl" path="res://assets/character/animations/Jump_Land.res" id="3_75vfm"]
 [ext_resource type="Animation" uid="uid://57yhsn4v504q" path="res://assets/character/animations/Running_A.res" id="3_p47bc"]
+[ext_resource type="Script" uid="uid://d2euqnblepf7j" path="res://scenes/player/leg_bone.gd" id="3_ugbui"]
 [ext_resource type="Animation" uid="uid://ddc8jvudfvv31" path="res://assets/character/animations/Jump_Start.res" id="4_0owmy"]
 [ext_resource type="Animation" uid="uid://hkoxexat5tg8" path="res://assets/character/animations/Jump_Idle.res" id="4_5gtgg"]
+[ext_resource type="AudioStream" uid="uid://ckecjhlt7o1nx" path="res://assets/sfx/footstep-01.ogg" id="4_fcs02"]
+[ext_resource type="AudioStream" uid="uid://b5505k6wf1jcf" path="res://assets/sfx/footstep-02.ogg" id="5_myrg7"]
+[ext_resource type="AudioStream" uid="uid://ts63nudvu0q3" path="res://assets/sfx/footstep-03.ogg" id="6_kvlxm"]
 [ext_resource type="Animation" uid="uid://brgcng8vwem75" path="res://assets/character/animations/Walking_C.res" id="6_qek5x"]
 [ext_resource type="Animation" uid="uid://xef7m680v2j6" path="res://assets/character/animations/Spawn_Ground.res" id="7_qek5x"]
+[ext_resource type="AudioStream" uid="uid://drxmpkjj2fiyt" path="res://assets/sfx/footstep-04.ogg" id="7_uf5tr"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4ulox"]
 radius = 0.6972656
 height = 2.2895508
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_5gtgg"]
+streams_count = 4
+stream_0/stream = ExtResource("4_fcs02")
+stream_1/stream = ExtResource("5_myrg7")
+stream_2/stream = ExtResource("6_kvlxm")
+stream_3/stream = ExtResource("7_uf5tr")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_h17s1"]
+streams_count = 4
+stream_0/stream = ExtResource("4_fcs02")
+stream_1/stream = ExtResource("5_myrg7")
+stream_2/stream = ExtResource("6_kvlxm")
+stream_3/stream = ExtResource("7_uf5tr")
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_5gtgg"]
 _data = {
@@ -100,7 +119,7 @@ states/Start/position = Vector2(112, 107.375)
 states/Walkspace/node = SubResource("AnimationNodeBlendSpace1D_je7p5")
 states/Walkspace/position = Vector2(588.5, 105)
 transitions = ["Walkspace", "Player_Jump_Start", SubResource("AnimationNodeStateMachineTransition_fm80t"), "Start", "Player_Spawn_Ground", SubResource("AnimationNodeStateMachineTransition_fcs02"), "Player_Spawn_Ground", "Walkspace", SubResource("AnimationNodeStateMachineTransition_qek5x"), "Player_Jump_Land", "Walkspace", SubResource("AnimationNodeStateMachineTransition_5gtgg"), "Player_Jump_Start", "Player_Jump_Idle", SubResource("AnimationNodeStateMachineTransition_gx1jg"), "Player_Jump_Idle", "Player_Jump_Land", SubResource("AnimationNodeStateMachineTransition_ugbui")]
-graph_offset = Vector2(54, 57.26305)
+graph_offset = Vector2(246.38333, 40.724422)
 
 [node name="Player" type="CharacterBody3D" unique_id=520638939]
 script = ExtResource("1_0owmy")
@@ -110,6 +129,68 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1447754, 0)
 shape = SubResource("CapsuleShape3D_4ulox")
 
 [node name="Protagonist_A2" parent="." unique_id=259106988 instance=ExtResource("1_gmlin")]
+
+[node name="Skeleton3D" parent="Protagonist_A2/Rig_Medium" parent_id_path=PackedInt32Array(259106988, 176405408) index="0" unique_id=50252036]
+bones/1/position = Vector3(0, 0.37178564, 0)
+bones/1/rotation = Quaternion(0.06931563, 0.02153687, -0.0014234205, 0.9973613)
+bones/2/position = Vector3(0.17094508, 0.11358723, -0.020543344)
+bones/2/rotation = Quaternion(0.96375614, 0.021000557, 0.0407619, 0.2628146)
+bones/2/scale = Vector3(0.99999994, 0.99999976, 1.000001)
+bones/3/rotation = Quaternion(0.6745217, 5.114386e-08, -4.6697502e-07, 0.7382551)
+bones/3/scale = Vector3(1.0000002, 1.0000002, 1.0000001)
+bones/4/rotation = Quaternion(-0.63782567, -0.059782676, 0.01310576, 0.7677452)
+bones/4/scale = Vector3(1.0000002, 1.0000007, 0.99999905)
+bones/5/rotation = Quaternion(-5.984688e-08, 0.92022973, -0.39137873, 8.342047e-08)
+bones/5/scale = Vector3(1, 0.999997, 1.0000032)
+bones/6/position = Vector3(-0.17094506, 0.11358729, 0.020543383)
+bones/6/rotation = Quaternion(0.9906357, -0.016490757, 0.014218781, 0.13478446)
+bones/6/scale = Vector3(0.99999994, 0.99999976, 1.000001)
+bones/7/rotation = Quaternion(0.3716468, -6.191019e-08, 2.570159e-07, 0.9283743)
+bones/7/scale = Vector3(1, 1.0000001, 1)
+bones/8/rotation = Quaternion(-0.6661977, 0.05748155, 0.004724793, 0.74354166)
+bones/8/scale = Vector3(0.9999999, 1.0000007, 0.999999)
+bones/9/rotation = Quaternion(-4.4631168e-05, 0.9201515, -0.39156282, 1.0190147e-05)
+bones/9/scale = Vector3(1.0000001, 0.99999726, 1.0000031)
+bones/10/rotation = Quaternion(0.021054765, 4.8603047e-06, 0.00027108093, 0.99977833)
+bones/11/rotation = Quaternion(-0.012638145, 0.0014470391, 0.005433979, 0.9999044)
+bones/11/scale = Vector3(1, 0.9999999, 1)
+bones/12/rotation = Quaternion(-0.033086307, -0.014432913, -0.0008683466, 0.9993479)
+bones/13/position = Vector3(0.20296723, 0.12483591, -0.0220987)
+bones/13/rotation = Quaternion(-0.59039634, -0.15807746, -0.68575317, 0.3952042)
+bones/13/scale = Vector3(0.9999993, 0.99999917, 0.99999976)
+bones/14/rotation = Quaternion(1.2442962e-08, -7.530701e-08, -0.49568197, 0.86850417)
+bones/14/scale = Vector3(1.0000002, 0.9999999, 1)
+bones/15/rotation = Quaternion(7.598428e-09, -3.8330903e-09, 0.0266581, 0.99964464)
+bones/15/scale = Vector3(1, 1, 1)
+bones/16/rotation = Quaternion(-0.10347519, -0.40174538, 0.08371512, 0.9060273)
+bones/16/scale = Vector3(0.9999999, 1, 1.0000001)
+bones/17/position = Vector3(5.138707e-10, 0.096125096, -0.057500064)
+bones/17/rotation = Quaternion(-0.026839286, 0.027888456, -0.62466556, 0.7799327)
+bones/17/scale = Vector3(1, 1, 1)
+bones/18/position = Vector3(-0.20823249, 0.1274721, -0.023520961)
+bones/18/rotation = Quaternion(-0.59096885, 0.033948585, 0.62562716, 0.50812787)
+bones/18/scale = Vector3(0.9999993, 0.99999905, 0.99999976)
+bones/19/rotation = Quaternion(4.9812297e-09, 6.070283e-08, 0.50586367, 0.86261344)
+bones/19/scale = Vector3(1.0000002, 0.9999998, 1)
+bones/20/rotation = Quaternion(1.3807978e-10, 3.5662107e-09, -0.026658095, 0.99964464)
+bones/20/scale = Vector3(0.99999994, 0.99999994, 1)
+bones/21/rotation = Quaternion(-0.102129824, 0.42282635, 0.075075075, 0.8973021)
+bones/21/scale = Vector3(0.99999976, 0.99999994, 1.0000002)
+bones/22/position = Vector3(-7.964459e-09, 0.096125126, -0.057500064)
+bones/22/rotation = Quaternion(-0.02683928, -0.027888462, 0.62466556, 0.7799327)
+bones/22/scale = Vector3(1, 1, 1)
+
+[node name="Protagonist_A_LegLeft" parent="Protagonist_A2/Rig_Medium/Skeleton3D" index="6" unique_id=1173771488]
+script = ExtResource("3_ugbui")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Protagonist_A2/Rig_Medium/Skeleton3D/Protagonist_A_LegLeft" index="0" unique_id=1207441713]
+stream = SubResource("AudioStreamRandomizer_5gtgg")
+
+[node name="Protagonist_A_LegRight" parent="Protagonist_A2/Rig_Medium/Skeleton3D" index="7" unique_id=125729929]
+script = ExtResource("3_ugbui")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Protagonist_A2/Rig_Medium/Skeleton3D/Protagonist_A_LegRight" index="0" unique_id=1521954775]
+stream = SubResource("AudioStreamRandomizer_h17s1")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Protagonist_A2" unique_id=646646749]
 libraries/Player = SubResource("AnimationLibrary_5gtgg")
@@ -125,3 +206,8 @@ parameters/Walkspace/observer = null
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=470943465]
 transform = Transform3D(-0.9997687, 0, -0.021510765, 0, 1, 0, 0.021510765, 0, -0.9997687, 0, 2.6880083, -4.4510427)
+
+[connection signal="footstep" from="Protagonist_A2/Rig_Medium/Skeleton3D/Protagonist_A_LegLeft" to="Protagonist_A2/Rig_Medium/Skeleton3D/Protagonist_A_LegLeft/AudioStreamPlayer3D" method="play"]
+[connection signal="footstep" from="Protagonist_A2/Rig_Medium/Skeleton3D/Protagonist_A_LegRight" to="Protagonist_A2/Rig_Medium/Skeleton3D/Protagonist_A_LegRight/AudioStreamPlayer3D" method="play"]
+
+[editable path="Protagonist_A2"]

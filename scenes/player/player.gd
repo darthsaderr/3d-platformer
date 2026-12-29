@@ -4,11 +4,11 @@ class_name Player
 @onready var camera_pivot: Node3D = $CameraPivot
 @onready var animation_tree: AnimationTree = $AnimationTree
 
-const SPEED = 5.0
+const SPEED = 5.5
 const JUMP_VELOCITY = 4.5
 var fall_multiplier := 2.5
 var mouse_motion := Vector2.ZERO
-var coins := 0
+var stars := 0
 var state_machine
 var walk_blend = "parameters/Walkspace/blend_position"
 var anim_speed = 6.0

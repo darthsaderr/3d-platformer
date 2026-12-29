@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dbr4yljdanl8j" path="res://scenes/platforms/plateau_blue.tscn" id="3_6761a"]
 [ext_resource type="PackedScene" uid="uid://dsy27fb44c4p6" path="res://scenes/collectibles/star.tscn" id="4_x42e6"]
 [ext_resource type="PackedScene" uid="uid://4fxqifmhqw7p" path="res://scenes/collectibles/heart.tscn" id="5_6761a"]
+[ext_resource type="PackedScene" uid="uid://bbv1kyiqwxj51" path="res://scenes/hazards/swiper_quad.tscn" id="6_sk5k4"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_nsrm0"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -273,9 +274,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -1, -30)
 [node name="Star" parent="Collectibles" unique_id=243567083 instance=ExtResource("4_x42e6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6191883, 4.4195576, -20.25042)
 
-[node name="Star2" parent="Collectibles" unique_id=976500559 instance=ExtResource("4_x42e6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6191883, 4.4195576, -28.176525)
-
 [node name="Star3" parent="Collectibles" unique_id=574183807 instance=ExtResource("4_x42e6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.49604, 1.1357841, -28.176525)
 
@@ -296,3 +294,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.288643, 2.6954336, -27.20
 
 [node name="Heart" parent="Collectibles" unique_id=1822313519 instance=ExtResource("5_6761a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.712177, 3.3289385, -37.301994)
+
+[node name="Hazards" type="Node3D" parent="." unique_id=1435222506]
+
+[node name="SwiperQuad" parent="Hazards" unique_id=150306297 instance=ExtResource("6_sk5k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.282238, 3.9715362, 15.593399)
+constant_angular_velocity = Vector3(0, 0, 0)
+
+[node name="SwiperQuad2" parent="Hazards" unique_id=2018917598 instance=ExtResource("6_sk5k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1594453, 2.794022, -27.777506)
+constant_angular_velocity = Vector3(0, 0, 0)

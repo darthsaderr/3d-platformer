@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://dsy27fb44c4p6"]
+
+[ext_resource type="PackedScene" uid="uid://cdjvqw3cabt60" path="res://assets/platforms/yellow/star_yellow.gltf" id="1_2kpej"]
+[ext_resource type="Script" uid="uid://clt55b4hnd1ba" path="res://scenes/collectibles/collectible.gd" id="1_iy5lr"]
+[ext_resource type="AudioStream" uid="uid://b02py8p67i7lp" path="res://assets/sfx/power_up.wav" id="3_iy5lr"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fg0ov"]
+size = Vector3(1, 1, 0.4248047)
+
+[sub_resource type="Animation" id="Animation_stfiv"]
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_e2hs0"]
+resource_name = "spin"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0.7853982, 0), Vector3(0, 1.5707964, 0), Vector3(0, 2.3561945, 0), Vector3(0, 3.1415927, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_iy5lr"]
+_data = {
+&"RESET": SubResource("Animation_stfiv"),
+&"spin": SubResource("Animation_e2hs0")
+}
+
+[node name="Star" type="Area3D" unique_id=243567083]
+script = ExtResource("1_iy5lr")
+
+[node name="star_yellow2" parent="." unique_id=265292602 instance=ExtResource("1_2kpej")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=875990135]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.011381149)
+shape = SubResource("BoxShape3D_fg0ov")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=613185738]
+libraries/ = SubResource("AnimationLibrary_iy5lr")
+autoplay = &"spin"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1331839243]
+stream = ExtResource("3_iy5lr")
+
+[connection signal="finished" from="AudioStreamPlayer" to="." method="_on_audio_stream_player_finished"]

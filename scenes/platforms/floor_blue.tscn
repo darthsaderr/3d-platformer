@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dug21bogyagsw"]
+
+[ext_resource type="PackedScene" uid="uid://dr21v3k2lak6b" path="res://assets/platforms/blue/platform_4x4x1_blue.gltf" id="1_4gt0k"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0g31w"]
+size = Vector3(4, 1, 4)
+
+[node name="FloorBlue" unique_id=2044155844 instance=ExtResource("1_4gt0k")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="platform_4x4x1_blue" parent_id_path=PackedInt32Array(822125913) index="0" unique_id=1448234527]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="platform_4x4x1_blue/StaticBody3D" index="0" unique_id=2046917762]
+shape = SubResource("BoxShape3D_0g31w")

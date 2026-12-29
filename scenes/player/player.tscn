@@ -124,4 +124,4 @@ parameters/Walkspace/observer = null
 [node name="CameraPivot" type="Node3D" parent="." unique_id=610523027]
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=470943465]
-transform = Transform3D(-0.9997687, 0, -0.021510765, 0, 1, 0, 0.021510765, 0, -0.9997687, 0, 2.3131354, -3.9536881)
+transform = Transform3D(-0.9997687, 0, -0.021510765, 0, 1, 0, 0.021510765, 0, -0.9997687, 0, 2.6880083, -4.4510427)

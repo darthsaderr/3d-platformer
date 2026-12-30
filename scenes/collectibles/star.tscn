@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cdjvqw3cabt60" path="res://assets/platforms/yellow/star_yellow.gltf" id="1_2kpej"]
 [ext_resource type="Script" uid="uid://clt55b4hnd1ba" path="res://scenes/collectibles/collectible.gd" id="1_iy5lr"]
 [ext_resource type="AudioStream" uid="uid://b02py8p67i7lp" path="res://assets/sfx/power_up.wav" id="3_iy5lr"]
+[ext_resource type="Script" uid="uid://ba2dm84243pai" path="res://scenes/collectibles/add_star.gd" id="4_6okwh"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fg0ov"]
 size = Vector3(1, 1, 0.4248047)
@@ -61,5 +62,10 @@ autoplay = &"spin"
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1331839243]
 stream = ExtResource("3_iy5lr")
 
+[node name="AddStar" type="Node3D" parent="." unique_id=1451608991]
+script = ExtResource("4_6okwh")
+metadata/_custom_type_script = "uid://ba2dm84243pai"
+
 [connection signal="body_entered" from="." to="." method="_on_area_3d_body_entered"]
+[connection signal="plus_one" from="." to="AddStar" method="on_plus_one"]
 [connection signal="finished" from="AudioStreamPlayer" to="." method="_on_audio_stream_player_finished"]

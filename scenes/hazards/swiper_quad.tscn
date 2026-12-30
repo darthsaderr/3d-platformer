@@ -37,10 +37,10 @@ tracks/0/path = NodePath(".:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2),
+"times": PackedFloat32Array(0, 0.5, 1, 1.4666667, 2),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0, -0.7853982, 0), Vector3(0, -1.5707964, 0), Vector3(0, -2.3561945, 0), Vector3(0, -3.1415927, 0)]
+"values": [Vector3(0, 0, 0), Vector3(0, 0.7853982, 0), Vector3(0, 1.5707964, 0), Vector3(0, 2.3561945, 0), Vector3(0, 3.1415927, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_lu0e5"]
@@ -50,7 +50,6 @@ _data = {
 }
 
 [node name="SwiperQuad" type="AnimatableBody3D" unique_id=150306297]
-constant_angular_velocity = Vector3(0, 0.2617994, 0)
 
 [node name="CollisionShape3D3" type="CollisionShape3D" parent="." unique_id=792700728]
 shape = SubResource("ConvexPolygonShape3D_bwkl6")

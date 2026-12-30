@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://bpshjbrjdlig2"]
+
+[ext_resource type="Script" uid="uid://de8fh0bjyubev" path="res://scenes/ui/hud.gd" id="1_0mwgc"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ugbui"]
+font_size = 48
+
+[sub_resource type="LabelSettings" id="LabelSettings_fcs02"]
+font_size = 48
+
+[node name="Hud" type="MarginContainer" unique_id=1524542437 groups=["hud"]]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+script = ExtResource("1_0mwgc")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=829559586]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+
+[node name="StarsLabel" type="Label" parent="VBoxContainer" unique_id=743956682]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+text = "Stars: 0"
+label_settings = SubResource("LabelSettings_ugbui")
+
+[node name="HeartsLabel" type="Label" parent="VBoxContainer" unique_id=769318794]
+layout_mode = 2
+text = "Hearts: 0"
+label_settings = SubResource("LabelSettings_fcs02")

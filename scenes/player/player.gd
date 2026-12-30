@@ -4,11 +4,13 @@ class_name Player
 @onready var camera_pivot: Node3D = $CameraPivot
 @onready var animation_tree: AnimationTree = $AnimationTree
 
-const SPEED = 5.5
-const JUMP_VELOCITY = 4.5
-var fall_multiplier := 2.5
+@export var SPEED = 5.5
+#@export var JUMP_VELOCITY = 4.5
+@export var fall_multiplier := 2.5
+@export var jump_height := 1.0
 var mouse_motion := Vector2.ZERO
-var stars := 0
+var stars := 0  # stars and hearts used by hud functions
+var hearts := 0
 var state_machine
 var walk_blend = "parameters/Walkspace/blend_position"
 var anim_speed = 6.0
@@ -39,11 +41,10 @@ func _physics_process(delta: float) -> void:
 
 	# Handle jump.
 	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
-		state_machine.travel("Player_Jump_Start")
+		state_machine.start("Player_Jump_Start")
+		velocity.y = sqrt(jump_height * 2.0 * -get_gravity().y)
 
 	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
 	var input_dir := Input.get_vector("right", "left", "back", "forward")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 
@@ -62,7 +63,7 @@ func _physics_process(delta: float) -> void:
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		mouse_motion = -event.relative * 0.001
-	if event.is_action("ui_cancel"):
+	if event.is_action("ui_cancel"):  # esc key
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if event.is_action("enter"):
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED

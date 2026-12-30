@@ -75,7 +75,7 @@ _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_fm80t"]
-xfade_time = 0.3
+xfade_time = 0.1
 xfade_curve = SubResource("Curve_fm80t")
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_fcs02"]
@@ -90,21 +90,33 @@ xfade_curve = SubResource("Curve_je7p5")
 switch_mode = 2
 advance_mode = 2
 
-[sub_resource type="Curve" id="Curve_h17s1"]
-_data = [Vector2(0, 0), 0.0, 1.0, 0, 1, Vector2(1, 1), 1.0, 0.0, 1, 0]
+[sub_resource type="Curve" id="Curve_myrg7"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5gtgg"]
-xfade_time = 0.5
-xfade_curve = SubResource("Curve_h17s1")
+xfade_time = 0.2
+xfade_curve = SubResource("Curve_myrg7")
 switch_mode = 2
 advance_mode = 2
+
+[sub_resource type="Curve" id="Curve_kvlxm"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_gx1jg"]
+xfade_time = 0.2
+xfade_curve = SubResource("Curve_kvlxm")
 switch_mode = 2
 advance_mode = 2
 
+[sub_resource type="Curve" id="Curve_fcs02"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ugbui"]
+xfade_time = 0.2
+xfade_curve = SubResource("Curve_fcs02")
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_hmlqp"]
 states/Player_Jump_Idle/node = SubResource("AnimationNodeAnimation_fm80t")
@@ -119,10 +131,13 @@ states/Start/position = Vector2(112, 107.375)
 states/Walkspace/node = SubResource("AnimationNodeBlendSpace1D_je7p5")
 states/Walkspace/position = Vector2(588.5, 105)
 transitions = ["Walkspace", "Player_Jump_Start", SubResource("AnimationNodeStateMachineTransition_fm80t"), "Start", "Player_Spawn_Ground", SubResource("AnimationNodeStateMachineTransition_fcs02"), "Player_Spawn_Ground", "Walkspace", SubResource("AnimationNodeStateMachineTransition_qek5x"), "Player_Jump_Land", "Walkspace", SubResource("AnimationNodeStateMachineTransition_5gtgg"), "Player_Jump_Start", "Player_Jump_Idle", SubResource("AnimationNodeStateMachineTransition_gx1jg"), "Player_Jump_Idle", "Player_Jump_Land", SubResource("AnimationNodeStateMachineTransition_ugbui")]
-graph_offset = Vector2(246.38333, 40.724422)
+graph_offset = Vector2(218.38333, 90.72443)
 
 [node name="Player" type="CharacterBody3D" unique_id=520638939]
 script = ExtResource("1_0owmy")
+SPEED = 7.0
+fall_multiplier = 5.0
+jump_height = 1.5
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1375621863]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1447754, 0)
@@ -131,54 +146,25 @@ shape = SubResource("CapsuleShape3D_4ulox")
 [node name="Protagonist_A2" parent="." unique_id=259106988 instance=ExtResource("1_gmlin")]
 
 [node name="Skeleton3D" parent="Protagonist_A2/Rig_Medium" parent_id_path=PackedInt32Array(259106988, 176405408) index="0" unique_id=50252036]
-bones/1/position = Vector3(1.9595295e-18, 0.3644975, 4.6718823e-25)
-bones/1/rotation = Quaternion(0.07296211, 0.02153318, -0.0014782624, 0.9971011)
-bones/2/position = Vector3(0.17094506, 0.113587216, -0.007053126)
-bones/2/rotation = Quaternion(0.99608785, 0.033503547, 0.031365037, -0.07551701)
-bones/2/scale = Vector3(0.99999994, 0.99999976, 1.000001)
-bones/3/rotation = Quaternion(0.15782662, 6.826333e-08, -1.0585413e-07, 0.98746693)
-bones/3/scale = Vector3(1.0000002, 1.0000002, 1.0000001)
-bones/4/rotation = Quaternion(-0.59637487, -0.058837622, 0.017025108, 0.8003658)
-bones/4/scale = Vector3(1.0000002, 1.0000007, 0.99999905)
-bones/5/rotation = Quaternion(-4.6972391e-07, 0.9124156, -0.40926507, 1.9811749e-07)
-bones/5/scale = Vector3(1, 0.999997, 1.0000032)
-bones/6/position = Vector3(-0.17094508, 0.11358728, 0.007053168)
-bones/6/rotation = Quaternion(0.9122326, -0.019926293, 0.008939866, 0.40909022)
-bones/6/scale = Vector3(0.99999994, 0.99999976, 1.000001)
-bones/7/rotation = Quaternion(0.56718886, -5.618835e-08, 3.9319326e-07, 0.82358783)
-bones/7/scale = Vector3(1, 1.0000001, 1)
-bones/8/rotation = Quaternion(-0.5110364, 0.05725365, -0.0071043563, 0.8576207)
-bones/8/scale = Vector3(0.9999999, 1.0000007, 0.999999)
-bones/9/rotation = Quaternion(-4.466537e-05, 0.92024666, -0.39133897, 1.0181375e-05)
-bones/9/scale = Vector3(1.0000001, 0.99999726, 1.0000031)
-bones/10/rotation = Quaternion(0.02502581, 7.5679723e-06, 0.00036317404, 0.9996868)
-bones/11/rotation = Quaternion(-0.017390586, 0.0014950888, 0.0053397934, 0.99983346)
-bones/11/scale = Vector3(1, 0.9999999, 1)
-bones/12/rotation = Quaternion(-0.040181085, -0.014250878, -0.001053139, 0.9990903)
-bones/13/position = Vector3(0.204696, 0.12570131, -0.022565678)
-bones/13/rotation = Quaternion(-0.59521383, -0.13321373, -0.6674261, 0.42722028)
-bones/13/scale = Vector3(0.9999993, 0.99999917, 0.99999976)
-bones/14/rotation = Quaternion(1.9582542e-08, -5.2482907e-08, -0.5014449, 0.86518973)
-bones/14/scale = Vector3(1.0000002, 0.9999999, 1)
-bones/15/rotation = Quaternion(7.598428e-09, -3.8330903e-09, 0.0266581, 0.99964464)
-bones/15/scale = Vector3(1, 1, 1)
-bones/16/rotation = Quaternion(-0.11377602, -0.40244892, 0.046869397, 0.9071346)
-bones/16/scale = Vector3(0.9999999, 1, 1.0000001)
-bones/17/position = Vector3(5.138707e-10, 0.096125096, -0.057500064)
-bones/17/rotation = Quaternion(-0.026642507, 0.028041232, -0.62382567, 0.7806058)
-bones/17/scale = Vector3(1, 1, 1)
-bones/18/position = Vector3(-0.20650372, 0.1266065, -0.023053944)
-bones/18/rotation = Quaternion(-0.60513073, 0.06592776, 0.6264503, 0.48685765)
-bones/18/scale = Vector3(0.9999993, 0.99999905, 0.99999976)
-bones/19/rotation = Quaternion(-6.5404335e-09, 6.0496696e-08, 0.51889324, 0.85483915)
-bones/19/scale = Vector3(1.0000002, 0.9999998, 1)
-bones/20/rotation = Quaternion(1.3807978e-10, 3.5662107e-09, -0.026658095, 0.99964464)
-bones/20/scale = Vector3(0.99999994, 0.99999994, 1)
-bones/21/rotation = Quaternion(-0.11100873, 0.4202341, 0.01875621, 0.90040475)
-bones/21/scale = Vector3(0.99999976, 0.99999994, 1.0000002)
-bones/22/position = Vector3(-7.964459e-09, 0.096125126, -0.057500064)
-bones/22/rotation = Quaternion(-0.0266425, -0.028041238, 0.62382567, 0.7806058)
-bones/22/scale = Vector3(1, 1, 1)
+bones/1/position = Vector3(0, 0.50566393, 0)
+bones/2/position = Vector3(0.17094505, 0.1135872, 1.7855621e-08)
+bones/2/rotation = Quaternion(0.95066243, 0.023711681, 0.025923882, 0.3082317)
+bones/3/rotation = Quaternion(0.60879123, 5.144205e-08, -4.2241257e-07, 0.79333043)
+bones/4/rotation = Quaternion(-0.36361778, -0.047520626, 0.017646855, 0.93016803)
+bones/5/rotation = Quaternion(2.6600152e-05, 0.9204544, -0.39085022, -5.9030026e-06)
+bones/6/position = Vector3(-0.17094505, 0.1135872, 1.7855621e-08)
+bones/6/rotation = Quaternion(0.90056896, -0.02885506, -0.04152075, 0.43176284)
+bones/7/rotation = Quaternion(0.8142697, -4.1714912e-08, 5.675864e-07, 0.5804867)
+bones/8/rotation = Quaternion(-0.593811, 0.050659798, -0.04441551, 0.8017789)
+bones/9/rotation = Quaternion(6.790784e-05, 0.92017806, -0.39150006, -1.5292379e-05)
+bones/13/rotation = Quaternion(-0.66496044, -0.3426384, -0.3717755, 0.5497359)
+bones/14/rotation = Quaternion(1.2911908e-08, -5.1332766e-08, -0.56506604, 0.8250457)
+bones/16/rotation = Quaternion(-0.09032972, 0.047568694, 0.49032792, 0.8655382)
+bones/17/rotation = Quaternion(1.6806126e-09, 1.6806124e-09, -0.7071068, 0.7071067)
+bones/18/rotation = Quaternion(-0.6488732, 0.37176114, 0.39684537, 0.53223205)
+bones/19/rotation = Quaternion(1.9005892e-08, 5.837329e-08, 0.5037367, 0.8638574)
+bones/21/rotation = Quaternion(-0.019008981, -0.092694566, -0.4567224, 0.8845626)
+bones/22/rotation = Quaternion(-2.2706748e-09, 7.539029e-09, 0.7071068, 0.7071067)
 
 [node name="Protagonist_A_LegLeft" parent="Protagonist_A2/Rig_Medium/Skeleton3D" index="6" unique_id=1173771488]
 script = ExtResource("3_ugbui")

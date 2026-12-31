@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d7bt3tu8k0wr"
-path="res://.godot/imported/index.icon.png-9e3cb828ffdfe5278140088be33172e5.ctex"
+uid="uid://cbno240g2ep6"
+path="res://.godot/imported/index.png-191dfca6c77d532196db0ec5fa18fd6e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://builds/heart_hopper_v1/index.icon.png"
-dest_files=["res://.godot/imported/index.icon.png-9e3cb828ffdfe5278140088be33172e5.ctex"]
+source_file="res://builds/heart_hopper_v0.1/index.png"
+dest_files=["res://.godot/imported/index.png-191dfca6c77d532196db0ec5fa18fd6e.ctex"]
 
 [params]
 

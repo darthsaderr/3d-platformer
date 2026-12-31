@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://b4uudl06tqg3m"]
+
+[ext_resource type="PackedScene" uid="uid://d1surrxaogxg0" path="res://assets/platforms/blue/floor_spikes_trap_2x2x1_blue.gltf" id="1_15gxy"]
+[ext_resource type="Script" uid="uid://c3ijr1k7v3q3h" path="res://scenes/platforms/floor_spikes_blue.gd" id="1_o18vq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o18vq"]
+size = Vector3(1.6279297, 1.2756042, 1.7229004)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ht3rj"]
+size = Vector3(2, 0.5, 2)
+
+[node name="FloorSpikesBlue" type="Area3D" unique_id=152286079]
+script = ExtResource("1_o18vq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1504429405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6378021, 0)
+shape = SubResource("BoxShape3D_o18vq")
+
+[node name="floor_spikes_trap_2x2x1_blue2" parent="." unique_id=1095300241 instance=ExtResource("1_15gxy")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="floor_spikes_trap_2x2x1_blue2/floor_spikes_trap_2x2x1_blue" parent_id_path=PackedInt32Array(1095300241, 1581281764) index="1" unique_id=2026700246]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floor_spikes_trap_2x2x1_blue2/floor_spikes_trap_2x2x1_blue/StaticBody3D" unique_id=519536714]
+shape = SubResource("BoxShape3D_ht3rj")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+
+[editable path="floor_spikes_trap_2x2x1_blue2"]

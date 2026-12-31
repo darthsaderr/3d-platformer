@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="3d plaltformer"
-run/main_scene="uid://b6epl44kppu7f"
+run/main_scene="uid://q57cgrxf4w0a"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+Globals="*uid://cnimsrle6f4hp"
 
 [display]
 

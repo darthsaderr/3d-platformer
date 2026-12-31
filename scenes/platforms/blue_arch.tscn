@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://b2x2r2t1dviwa"]
+
+[ext_resource type="PackedScene" uid="uid://bofm5jjwslbrf" path="res://assets/platforms/blue/arch_tall_blue.gltf" id="1_ej3fu"]
+
+[node name="BlueArch" unique_id=1039015481 instance=ExtResource("1_ej3fu")]

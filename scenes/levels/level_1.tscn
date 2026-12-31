@@ -1,11 +1,17 @@
 [gd_scene format=3 uid="uid://q57cgrxf4w0a"]
 
 [ext_resource type="PackedScene" uid="uid://dug21bogyagsw" path="res://scenes/platforms/floor_blue.tscn" id="1_nsrm0"]
+[ext_resource type="Script" uid="uid://b522f78ofbmtc" path="res://scenes/levels/level_1.gd" id="1_qxy0u"]
 [ext_resource type="PackedScene" uid="uid://caiewbey0d7w0" path="res://scenes/platforms/slope_blue.tscn" id="2_x42e6"]
 [ext_resource type="PackedScene" uid="uid://dbr4yljdanl8j" path="res://scenes/platforms/plateau_blue.tscn" id="3_6761a"]
 [ext_resource type="PackedScene" uid="uid://dsy27fb44c4p6" path="res://scenes/collectibles/star.tscn" id="4_x42e6"]
 [ext_resource type="PackedScene" uid="uid://4fxqifmhqw7p" path="res://scenes/collectibles/heart.tscn" id="5_6761a"]
-[ext_resource type="PackedScene" uid="uid://bbv1kyiqwxj51" path="res://scenes/hazards/swiper_quad.tscn" id="6_sk5k4"]
+[ext_resource type="PackedScene" uid="uid://bbv1kyiqwxj51" path="res://scenes/hazards/swiper_quad_yellow.tscn" id="6_sk5k4"]
+[ext_resource type="PackedScene" uid="uid://b2x2r2t1dviwa" path="res://scenes/platforms/blue_arch.tscn" id="7_oc4kc"]
+[ext_resource type="PackedScene" uid="uid://bqbigngswmg5b" path="res://scenes/platforms/portal.tscn" id="8_s8va5"]
+[ext_resource type="PackedScene" uid="uid://bgwjes6sxlraq" path="res://scenes/levels/level_2.tscn" id="9_dga24"]
+[ext_resource type="PackedScene" uid="uid://bpshjbrjdlig2" path="res://scenes/ui/hud.tscn" id="11_excbq"]
+[ext_resource type="PackedScene" uid="uid://b0qp448yk4t4e" path="res://scenes/kayla/kayla.tscn" id="12_iav0o"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_nsrm0"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -18,7 +24,10 @@ sky_material = SubResource("ProceduralSkyMaterial_nsrm0")
 background_mode = 2
 sky = SubResource("Sky_x42e6")
 
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_dga24"]
+
 [node name="Level1" type="Node3D" unique_id=1375719995]
+script = ExtResource("1_qxy0u")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=549395585]
 environment = SubResource("Environment_6761a")
@@ -269,6 +278,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -1, -26)
 [node name="PlateauBlue11" parent="Platforms" unique_id=1763001860 instance=ExtResource("3_6761a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -1, -30)
 
+[node name="CSGBox3D" type="CSGBox3D" parent="Platforms" unique_id=879115360]
+transform = Transform3D(1, 0, 0, 0, 0.9999924, -0.003913818, 0, 0.003913818, 0.9999924, -14.30373, 0.45050764, -21.108238)
+visible = false
+use_collision = true
+size = Vector3(15.861206, 1, 43.216797)
+
 [node name="Collectibles" type="Node3D" parent="." unique_id=928822185]
 
 [node name="Star" parent="Collectibles" unique_id=243567083 instance=ExtResource("4_x42e6")]
@@ -299,8 +314,28 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.712177, 3.3289385, -41.30
 
 [node name="SwiperQuad" parent="Hazards" unique_id=150306297 instance=ExtResource("6_sk5k4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.282238, 3.9715362, 15.593399)
-constant_angular_velocity = Vector3(0, 0, 0)
 
 [node name="SwiperQuad2" parent="Hazards" unique_id=2018917598 instance=ExtResource("6_sk5k4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1594453, 2.794022, -27.777506)
-constant_angular_velocity = Vector3(0, 0, 0)
+
+[node name="BlueArch" parent="." unique_id=1039015481 instance=ExtResource("7_oc4kc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.147573, 2.027573, -44.60108)
+
+[node name="Portal" parent="." unique_id=664548168 instance=ExtResource("8_s8va5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.147573, 2.027573, -44.60108)
+visible = false
+next_level = ExtResource("9_dga24")
+
+[node name="WorldBoundary" type="Area3D" parent="." unique_id=1686946528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -6.5342083, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldBoundary" unique_id=375657735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -11, 0)
+shape = SubResource("WorldBoundaryShape3D_dga24")
+
+[node name="Kayla" parent="." unique_id=520638939 instance=ExtResource("12_iav0o")]
+
+[node name="Hud" parent="." unique_id=1524542437 instance=ExtResource("11_excbq")]
+
+[connection signal="plus_one" from="Collectibles/Heart" to="Portal" method="on_heart_collected"]
+[connection signal="body_entered" from="WorldBoundary" to="." method="_on_world_boundary_body_entered"]

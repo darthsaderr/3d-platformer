@@ -1,0 +1,245 @@
+[gd_scene format=3 uid="uid://bgwjes6sxlraq"]
+
+[ext_resource type="Script" uid="uid://dh3l6abj6ypcf" path="res://scenes/levels/level_2.gd" id="1_8qukl"]
+[ext_resource type="Material" uid="uid://bwlc7in6co4bg" path="res://scenes/platforms/yellow_material.tres" id="1_g2h2n"]
+[ext_resource type="PackedScene" uid="uid://bo2lsndp0w1qn" path="res://scenes/platforms/moving_platform_blue.tscn" id="2_l37oo"]
+[ext_resource type="PackedScene" uid="uid://b4uudl06tqg3m" path="res://scenes/platforms/floor_spikes_blue.tscn" id="2_ra442"]
+[ext_resource type="PackedScene" uid="uid://dsy27fb44c4p6" path="res://scenes/collectibles/star.tscn" id="3_ra442"]
+[ext_resource type="PackedScene" uid="uid://7ljbp7ccara" path="res://scenes/hazards/swiper_quad_blue.tscn" id="4_qpwj6"]
+[ext_resource type="PackedScene" uid="uid://b0qp448yk4t4e" path="res://scenes/kayla/kayla.tscn" id="6_ibugp"]
+[ext_resource type="PackedScene" uid="uid://bpshjbrjdlig2" path="res://scenes/ui/hud.tscn" id="6_qpwj6"]
+
+[sub_resource type="Animation" id="Animation_ibugp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-1.9617343, 5.068158, -67.208405)]
+}
+
+[sub_resource type="Animation" id="Animation_8qukl"]
+resource_name = "move"
+length = 3.0000000000000004
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-1.9617343, 5.068158, -67.208405), Vector3(-1.9617343, 5.068158, -56.208405)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3p04p"]
+_data = {
+&"RESET": SubResource("Animation_ibugp"),
+&"move": SubResource("Animation_8qukl")
+}
+
+[sub_resource type="Animation" id="Animation_qsp8v"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(2.00521, 5.068158, -56.208405)]
+}
+
+[sub_resource type="Animation" id="Animation_nt80m"]
+resource_name = "move"
+length = 3.0000000000000004
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(2.00521, 5.068158, -56.208405), Vector3(2.00521, 5.068158, -67.208405)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_brxtv"]
+_data = {
+&"RESET": SubResource("Animation_qsp8v"),
+&"move": SubResource("Animation_nt80m")
+}
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_l37oo"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_g2h2n"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_ra442"]
+sky_material = SubResource("ProceduralSkyMaterial_g2h2n")
+
+[sub_resource type="Environment" id="Environment_fiq81"]
+background_mode = 2
+sky = SubResource("Sky_ra442")
+
+[node name="Level2" type="Node3D" unique_id=499125177]
+script = ExtResource("1_8qukl")
+
+[node name="Kayla" parent="." unique_id=520638939 instance=ExtResource("6_ibugp")]
+
+[node name="Hud" parent="." unique_id=1524542437 instance=ExtResource("6_qpwj6")]
+
+[node name="Platforms" type="Node3D" parent="." unique_id=353941458]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Platforms" unique_id=1505403573]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+material_override = ExtResource("1_g2h2n")
+use_collision = true
+size = Vector3(8, 1, 8)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Platforms" unique_id=1236283872]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -13)
+material_override = ExtResource("1_g2h2n")
+use_collision = true
+size = Vector3(8, 1, 8)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Platforms" unique_id=1943709979]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -29)
+material_override = ExtResource("1_g2h2n")
+use_collision = true
+size = Vector3(8, 1, 8)
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="Platforms" unique_id=892363275]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, -43)
+material_override = ExtResource("1_g2h2n")
+use_collision = true
+size = Vector3(8, 1, 8)
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="Platforms" unique_id=942180867]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, -51)
+material_override = ExtResource("1_g2h2n")
+use_collision = true
+size = Vector3(8, 1, 8)
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="Platforms" unique_id=1924693735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, -72.24117)
+material_override = ExtResource("1_g2h2n")
+use_collision = true
+size = Vector3(8, 1, 8)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Platforms" unique_id=607481748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.007463038, -17.927465)
+material_override = ExtResource("1_g2h2n")
+use_collision = true
+size = Vector3(8, 2, 2)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Platforms" unique_id=130361439]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.50746304, -19.927465)
+material_override = ExtResource("1_g2h2n")
+use_collision = true
+size = Vector3(8, 3, 2)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Platforms" unique_id=2082032695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.007463, -21.927465)
+material_override = ExtResource("1_g2h2n")
+use_collision = true
+size = Vector3(8, 4, 2)
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="Platforms" unique_id=441718472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.007463, -33.927467)
+material_override = ExtResource("1_g2h2n")
+use_collision = true
+size = Vector3(8, 2, 2)
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="Platforms" unique_id=1048341455]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.507463, -35.927467)
+material_override = ExtResource("1_g2h2n")
+use_collision = true
+size = Vector3(8, 3, 2)
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="Platforms" unique_id=756036295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.007463, -37.927467)
+material_override = ExtResource("1_g2h2n")
+use_collision = true
+size = Vector3(8, 4, 2)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="Platforms" unique_id=531164950]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5747848, -23.927465)
+material_override = ExtResource("1_g2h2n")
+use_collision = true
+size = Vector3(8, 0.86535645, 2)
+
+[node name="MovingPlatforms" type="Node3D" parent="." unique_id=1608199717]
+
+[node name="MovingPlatformBlue" parent="MovingPlatforms" unique_id=1117830340 instance=ExtResource("2_l37oo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9617343, 5.068158, -67.208405)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MovingPlatforms/MovingPlatformBlue" unique_id=153618390]
+libraries/ = SubResource("AnimationLibrary_3p04p")
+autoplay = &"move"
+
+[node name="MovingPlatformBlue2" parent="MovingPlatforms" unique_id=1920043925 instance=ExtResource("2_l37oo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.00521, 5.068158, -56.208405)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MovingPlatforms/MovingPlatformBlue2" unique_id=412513126]
+libraries/ = SubResource("AnimationLibrary_brxtv")
+autoplay = &"move"
+
+[node name="Hazards" type="Node3D" parent="." unique_id=1073722927]
+
+[node name="FloorSpikesBlue" parent="Hazards" unique_id=152286079 instance=ExtResource("2_ra442")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 2, -24)
+
+[node name="FloorSpikesBlue2" parent="Hazards" unique_id=484299508 instance=ExtResource("2_ra442")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2, -24)
+
+[node name="FloorSpikesBlue3" parent="Hazards" unique_id=1658062363 instance=ExtResource("2_ra442")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2, -24)
+
+[node name="FloorSpikesBlue4" parent="Hazards" unique_id=1174635288 instance=ExtResource("2_ra442")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 2, -24)
+
+[node name="SwiperQuadBlue" parent="Hazards" unique_id=150306297 instance=ExtResource("4_qpwj6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.050952, -50.13317)
+
+[node name="Collectibles" type="Node3D" parent="." unique_id=1550011571]
+
+[node name="Star" parent="Collectibles" unique_id=243567083 instance=ExtResource("3_ra442")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.8020697, -29.521286)
+
+[node name="Star2" parent="Collectibles" unique_id=1409617387 instance=ExtResource("3_ra442")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.8020697, -42.029568)
+
+[node name="WorldBoundary" type="Area3D" parent="." unique_id=742079690]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.550108, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldBoundary" unique_id=2040935531]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -11, 0)
+shape = SubResource("WorldBoundaryShape3D_l37oo")
+
+[node name="Environment" type="Node3D" parent="." unique_id=473636979]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=1541088639]
+environment = SubResource("Environment_fiq81")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment" unique_id=469838312]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[connection signal="body_entered" from="WorldBoundary" to="." method="_on_world_boundary_body_entered"]

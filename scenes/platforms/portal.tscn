@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bqbigngswmg5b"]
+
+[ext_resource type="PackedScene" uid="uid://bofm5jjwslbrf" path="res://assets/platforms/blue/arch_tall_blue.gltf" id="1_22pnf"]
+[ext_resource type="Script" uid="uid://d3eni2tm02y8w" path="res://scenes/platforms/portal.gd" id="1_tsqb8"]
+[ext_resource type="Material" uid="uid://7lr1f0h2bheq" path="res://scenes/platforms/portal_material.tres" id="2_tsqb8"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_tsqb8"]
+data = PackedVector3Array(-1.25, -1.65, 0.2, -1.25, -1.65, -0.2, -1.25, 1.65, -0.2, 1.25, -1.65, -0.2, -1.25, -1.65, -0.2, -1.25, -1.65, 0.2, -1.25, 1.65, -0.2, -1.25, -1.65, -0.2, 1.25, -1.65, -0.2, -1.25, 1.65, -0.2, -1.25, 1.65, 0.2, -1.25, -1.65, 0.2, -1.25, -1.65, 0.2, -1.25, 1.65, 0.2, 1.25, 1.65, 0.2, 1.25, 1.65, 0.2, -1.25, 1.65, 0.2, -1.25, 1.65, -0.2, -1.25, -1.65, 0.2, 1.25, -1.65, 0.2, 1.25, -1.65, -0.2, 1.25, 1.65, 0.2, 1.25, -1.65, 0.2, -1.25, -1.65, 0.2, 1.25, -1.65, -0.2, 1.25, -1.65, 0.2, 1.25, 1.65, 0.2, 1.25, -1.65, -0.2, 1.25, 1.65, -0.2, -1.25, 1.65, -0.2, -1.25, 1.65, -0.2, 1.25, 1.65, -0.2, 1.25, 1.65, 0.2, 1.25, 1.65, 0.2, 1.25, 1.65, -0.2, 1.25, -1.65, -0.2)
+
+[node name="Portal" type="Area3D" unique_id=212757390]
+script = ExtResource("1_tsqb8")
+
+[node name="arch_tall_blue2" parent="." unique_id=1039015481 instance=ExtResource("1_22pnf")]
+visible = false
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=2032431841]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+material_override = ExtResource("2_tsqb8")
+size = Vector3(2.5, 3.3, 0.4)
+
+[node name="CSGBakedCollisionShape3D" type="CollisionShape3D" parent="." unique_id=1416240248]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+shape = SubResource("ConcavePolygonShape3D_tsqb8")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="." unique_id=699350919]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 3.2102895, 0)
+material_override = ExtResource("2_tsqb8")
+radius = 1.2612305
+height = 0.38964844
+sides = 16
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

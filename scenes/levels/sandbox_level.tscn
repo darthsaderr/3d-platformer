@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://b54nodgbx3sgj"]
 
 [ext_resource type="Material" uid="uid://bvumwskxinw2x" path="res://scenes/levels/platform_material.tres" id="1_gjo1q"]
+[ext_resource type="PackedScene" uid="uid://b4uudl06tqg3m" path="res://scenes/platforms/floor_spikes_blue.tscn" id="2_cym6p"]
+[ext_resource type="PackedScene" uid="uid://dsy27fb44c4p6" path="res://scenes/collectibles/star.tscn" id="3_qjfdp"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_gjo1q"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -46,3 +48,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5227118, 0.86723995, 7.365
 material_override = ExtResource("1_gjo1q")
 use_collision = true
 size = Vector3(3.0058289, 1.6728516, 2.576416)
+
+[node name="Hazards" type="Node3D" parent="." unique_id=1650646279]
+
+[node name="FloorSpikesBlue" parent="Hazards" unique_id=152286079 instance=ExtResource("2_cym6p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.205563, -1, 0)
+
+[node name="Collectibles" type="Node3D" parent="." unique_id=1349873746]
+
+[node name="Star" parent="Collectibles" unique_id=243567083 instance=ExtResource("3_qjfdp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9729271, 9.799068)
+
+[node name="Star2" parent="Collectibles" unique_id=356575778 instance=ExtResource("3_qjfdp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6178617, 0.9729271, 9.799068)
+
+[node name="Star3" parent="Collectibles" unique_id=765410044 instance=ExtResource("3_qjfdp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.658592, 0.9729271, 9.799068)

@@ -8,6 +8,13 @@ font_size = 48
 [sub_resource type="LabelSettings" id="LabelSettings_fcs02"]
 font_size = 48
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ht3rj"]
+bg_color = Color(0.36824676, 0.69521, 0.18378118, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
 [node name="Hud" type="MarginContainer" unique_id=1524542437 groups=["hud"]]
 anchors_preset = 15
 anchor_right = 1.0
@@ -37,3 +44,21 @@ label_settings = SubResource("LabelSettings_ugbui")
 layout_mode = 2
 text = "Hearts: 0"
 label_settings = SubResource("LabelSettings_fcs02")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=2088956547]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+offset_transform_enabled = true
+
+[node name="HealthBar" type="ProgressBar" parent="HBoxContainer" unique_id=534290939]
+custom_minimum_size = Vector2(400, 50)
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 16
+theme_override_styles/fill = SubResource("StyleBoxFlat_ht3rj")
+max_value = 3.0
+step = 1.0
+value = 3.0
+rounded = true
+show_percentage = false

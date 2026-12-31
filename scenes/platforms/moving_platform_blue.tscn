@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bo2lsndp0w1qn"]
+
+[ext_resource type="PackedScene" uid="uid://b2ir0uhweie0b" path="res://assets/platforms/blue/platform_arrow_2x2x1_blue.gltf" id="1_pet6n"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4d85t"]
+size = Vector3(1.9736328, 0.9436035, 2.0041504)
+
+[node name="MovingPlatformBlue" type="AnimatableBody3D" unique_id=1117830340]
+
+[node name="platform_arrow_2x2x1_blue2" parent="." unique_id=851149218 instance=ExtResource("1_pet6n")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1110310553]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5115932, 0)
+shape = SubResource("BoxShape3D_4d85t")

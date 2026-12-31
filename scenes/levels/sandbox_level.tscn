@@ -3,6 +3,8 @@
 [ext_resource type="Material" uid="uid://bvumwskxinw2x" path="res://scenes/levels/platform_material.tres" id="1_gjo1q"]
 [ext_resource type="PackedScene" uid="uid://b4uudl06tqg3m" path="res://scenes/platforms/floor_spikes_blue.tscn" id="2_cym6p"]
 [ext_resource type="PackedScene" uid="uid://dsy27fb44c4p6" path="res://scenes/collectibles/star.tscn" id="3_qjfdp"]
+[ext_resource type="PackedScene" uid="uid://b0qp448yk4t4e" path="res://scenes/kayla/kayla.tscn" id="4_ctslq"]
+[ext_resource type="PackedScene" uid="uid://bpshjbrjdlig2" path="res://scenes/ui/hud.tscn" id="5_cambl"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_gjo1q"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -64,3 +66,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6178617, 0.9729271, 9.79906
 
 [node name="Star3" parent="Collectibles" unique_id=765410044 instance=ExtResource("3_qjfdp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.658592, 0.9729271, 9.799068)
+
+[node name="Kayla" parent="." unique_id=520638939 instance=ExtResource("4_ctslq")]
+
+[node name="Hud" parent="." unique_id=1524542437 instance=ExtResource("5_cambl")]

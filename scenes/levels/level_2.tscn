@@ -8,81 +8,143 @@
 [ext_resource type="PackedScene" uid="uid://7ljbp7ccara" path="res://scenes/hazards/swiper_quad_blue.tscn" id="4_qpwj6"]
 [ext_resource type="PackedScene" uid="uid://b0qp448yk4t4e" path="res://scenes/kayla/kayla.tscn" id="6_ibugp"]
 [ext_resource type="PackedScene" uid="uid://bpshjbrjdlig2" path="res://scenes/ui/hud.tscn" id="6_qpwj6"]
+[ext_resource type="PackedScene" uid="uid://4fxqifmhqw7p" path="res://scenes/collectibles/heart.tscn" id="9_nt80m"]
+[ext_resource type="PackedScene" uid="uid://b2x2r2t1dviwa" path="res://scenes/platforms/blue_arch.tscn" id="10_brxtv"]
+[ext_resource type="PackedScene" uid="uid://bqbigngswmg5b" path="res://scenes/platforms/portal.tscn" id="11_tv7cl"]
+[ext_resource type="PackedScene" uid="uid://b54nodgbx3sgj" path="res://scenes/levels/sandbox_level.tscn" id="12_brxtv"]
 
-[sub_resource type="Animation" id="Animation_ibugp"]
+[sub_resource type="Animation" id="Animation_8qukl"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
+tracks/0/path = NodePath("MPForwardRight:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(3.1110888, 5.068158, -56.894485)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MPForwardLeft:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector3(-1.9617343, 5.068158, -67.208405)]
 }
-
-[sub_resource type="Animation" id="Animation_8qukl"]
-resource_name = "move"
-length = 3.0000000000000004
-loop_mode = 2
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 3),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(-1.9617343, 5.068158, -67.208405), Vector3(-1.9617343, 5.068158, -56.208405)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_3p04p"]
-_data = {
-&"RESET": SubResource("Animation_ibugp"),
-&"move": SubResource("Animation_8qukl")
-}
-
-[sub_resource type="Animation" id="Animation_qsp8v"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MPSideways1:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(2.00521, 5.068158, -56.208405)]
+"values": [Vector3(3.1110888, 5.068158, -93.52631)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("MPSideways2:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-2.5866842, 5.068158, -96.31108)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("MPSideways3:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(3.1110888, 5.068158, -98.91213)]
 }
 
-[sub_resource type="Animation" id="Animation_nt80m"]
-resource_name = "move"
+[sub_resource type="Animation" id="Animation_3p04p"]
+resource_name = "moving"
 length = 3.0000000000000004
 loop_mode = 2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
+tracks/0/path = NodePath("MPForwardRight:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 3),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(2.00521, 5.068158, -56.208405), Vector3(2.00521, 5.068158, -67.208405)]
+"values": [Vector3(3.1110888, 5.068158, -56.894485), Vector3(3.1110888, 5.068158, -66.93632)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MPForwardLeft:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-1.9617343, 5.068158, -67.208405), Vector3(-1.9617343, 5.068158, -56.42206)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MPSideways1:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(3.1110888, 5.068158, -93.52631), Vector3(-2.7226467, 5.068158, -93.52631)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("MPSideways2:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-2.5866842, 5.068158, -96.31108), Vector3(3.3186646, 5.068158, -96.31108)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("MPSideways3:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(3.1110888, 5.068158, -98.91213), Vector3(-2.6669416, 5.068158, -98.91213)]
 }
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_brxtv"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qsp8v"]
 _data = {
-&"RESET": SubResource("Animation_qsp8v"),
-&"move": SubResource("Animation_nt80m")
+&"RESET": SubResource("Animation_8qukl"),
+&"moving": SubResource("Animation_3p04p")
 }
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_l37oo"]
@@ -143,6 +205,24 @@ material_override = ExtResource("1_g2h2n")
 use_collision = true
 size = Vector3(8, 1, 8)
 
+[node name="CSGBox3D14" type="CSGBox3D" parent="Platforms" unique_id=2003569265]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, -80.24117)
+material_override = ExtResource("1_g2h2n")
+use_collision = true
+size = Vector3(8, 1, 8)
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="Platforms" unique_id=1306538289]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, -88.24117)
+material_override = ExtResource("1_g2h2n")
+use_collision = true
+size = Vector3(8, 1, 8)
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="Platforms" unique_id=2000227885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, -104.24117)
+material_override = ExtResource("1_g2h2n")
+use_collision = true
+size = Vector3(8, 1, 8)
+
 [node name="CSGBox3D3" type="CSGBox3D" parent="Platforms" unique_id=607481748]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.007463038, -17.927465)
 material_override = ExtResource("1_g2h2n")
@@ -187,19 +267,24 @@ size = Vector3(8, 0.86535645, 2)
 
 [node name="MovingPlatforms" type="Node3D" parent="." unique_id=1608199717]
 
-[node name="MovingPlatformBlue" parent="MovingPlatforms" unique_id=1117830340 instance=ExtResource("2_l37oo")]
+[node name="MPForwardLeft" parent="MovingPlatforms" unique_id=1117830340 instance=ExtResource("2_l37oo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9617343, 5.068158, -67.208405)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="MovingPlatforms/MovingPlatformBlue" unique_id=153618390]
-libraries/ = SubResource("AnimationLibrary_3p04p")
-autoplay = &"move"
+[node name="MPForwardRight" parent="MovingPlatforms" unique_id=1920043925 instance=ExtResource("2_l37oo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1110888, 5.068158, -56.894485)
 
-[node name="MovingPlatformBlue2" parent="MovingPlatforms" unique_id=1920043925 instance=ExtResource("2_l37oo")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.00521, 5.068158, -56.208405)
+[node name="MPSideways1" parent="MovingPlatforms" unique_id=856144221 instance=ExtResource("2_l37oo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.1110888, 5.068158, -93.52631)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="MovingPlatforms/MovingPlatformBlue2" unique_id=412513126]
-libraries/ = SubResource("AnimationLibrary_brxtv")
-autoplay = &"move"
+[node name="MPSideways3" parent="MovingPlatforms" unique_id=637782971 instance=ExtResource("2_l37oo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.1110888, 5.068158, -98.91213)
+
+[node name="MPSideways2" parent="MovingPlatforms" unique_id=63080761 instance=ExtResource("2_l37oo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.5866842, 5.068158, -96.31108)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MovingPlatforms" unique_id=2118806378]
+libraries/ = SubResource("AnimationLibrary_qsp8v")
+autoplay = &"moving"
 
 [node name="Hazards" type="Node3D" parent="." unique_id=1073722927]
 
@@ -216,7 +301,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2, -24)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 2, -24)
 
 [node name="SwiperQuadBlue" parent="Hazards" unique_id=150306297 instance=ExtResource("4_qpwj6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.050952, -50.13317)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.050952, -80.13317)
 
 [node name="Collectibles" type="Node3D" parent="." unique_id=1550011571]
 
@@ -225,6 +310,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.8020697, -29.521286)
 
 [node name="Star2" parent="Collectibles" unique_id=1409617387 instance=ExtResource("3_ra442")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.8020697, -42.029568)
+
+[node name="Star3" parent="Collectibles" unique_id=1213394602 instance=ExtResource("3_ra442")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.8020697, -72.27965)
+
+[node name="Star4" parent="Collectibles" unique_id=230647062 instance=ExtResource("3_ra442")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.8020697, -88.27965)
+
+[node name="Heart" parent="Collectibles" unique_id=1822313519 instance=ExtResource("9_nt80m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.581911, -104.38845)
 
 [node name="WorldBoundary" type="Area3D" parent="." unique_id=742079690]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.550108, 0)
@@ -242,4 +336,13 @@ environment = SubResource("Environment_fiq81")
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 shadow_enabled = true
 
+[node name="BlueArch" parent="." unique_id=1039015481 instance=ExtResource("10_brxtv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.125573, -107.833466)
+
+[node name="Portal" parent="." unique_id=212757390 instance=ExtResource("11_tv7cl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.9762735, -107.8433)
+visible = false
+next_level = ExtResource("12_brxtv")
+
+[connection signal="plus_one" from="Collectibles/Heart" to="Portal" method="on_heart_collected"]
 [connection signal="body_entered" from="WorldBoundary" to="." method="_on_world_boundary_body_entered"]

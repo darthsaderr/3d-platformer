@@ -279,7 +279,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -1, -26)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -1, -30)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="Platforms" unique_id=879115360]
-transform = Transform3D(1, 0, 0, 0, 0.9999924, -0.003913818, 0, 0.003913818, 0.9999924, -14.30373, 0.45050764, -21.108238)
+transform = Transform3D(1, 0, 0, 0, 0.9999924, -0.003913818, 0, 0.003913818, 0.9999924, -14.30373, -0.17062807, -55.336548)
 visible = false
 use_collision = true
 size = Vector3(15.861206, 1, 43.216797)

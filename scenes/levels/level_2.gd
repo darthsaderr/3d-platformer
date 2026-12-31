@@ -7,5 +7,4 @@ func _ready() -> void:
 
 func _on_world_boundary_body_entered(body: Node3D) -> void:
 	if body is Player:
-		print("Fell off world!")
-		get_tree().reload_current_scene()
+		get_tree().reload_current_scene.call_deferred()
